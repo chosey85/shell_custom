@@ -17,6 +17,7 @@ Welcome to an awesome terminal setup that will make your command-line experience
 - **Semi-Transparent Windows**: 90% opacity for that modern glass look
 - **Split Panes**: Work on multiple things side-by-side
 - **Smart Tab Titles**: Icons that show what's running (🐍 Python, 🐳 Docker, etc.)
+- **Claude Code Tabs**: Tabs running a Claude Code session show ✴️ and the session name
 - **Blinking Cursor**: Customizable yellow-green cursor that's easy to spot
 - **Theme Options**: Switch between warm Melange 🍯 or cool Catppuccin 🌙 themes
 
