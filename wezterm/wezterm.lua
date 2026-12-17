@@ -58,9 +58,20 @@ config.show_new_tab_button_in_tab_bar = true
 
 -- Custom tab title formatting for fancy tabs
 wezterm.on('format-tab-title', function(tab, tabs, panes, config, hover, max_width)
-    local process = string.gsub(tab.active_pane.foreground_process_name or '', '(.*[/\\])(.*)', '%2')
+    local proc_path = tab.active_pane.foreground_process_name or ''
+    local process = string.gsub(proc_path, '(.*[/\\])(.*)', '%2')
     local pane = tab.active_pane
-    
+
+    -- Claude Code session: the native binary lives at ~/.local/share/claude/versions/<ver>,
+    -- so the basename is a version number. Claude sets the pane title to
+    -- "<status glyph> <session name>" (e.g. "✳ my-session"), so strip the glyph.
+    if process == 'claude' or proc_path:find('/claude/versions/', 1, true) then
+        local name = (pane.title or ''):gsub('^[^%w%s]+%s+', '')
+        if name == '' then name = 'Claude Code' end
+        local icon = '✴️'
+        return '  ' .. icon .. '  ' .. wezterm.truncate_right(name, max_width - 8) .. '  '
+    end
+
     -- Simple icon mapping for common processes
     local icons = {
         ['Python'] = '🐍',
